@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AR Alat Medis - Viewer</title>
+  <link rel="stylesheet" href="style-menu.css">
+</head>
+<body class="ar-viewer-page">
+  
+  <button id="backBtn" class="ui-btn" onclick="window.location='index.html'">← Kembali</button>
+
+  <div id="overlayRoot">
+    <div id="hud">
+      <h1>AR Alat Medis</h1>
+      </div>
+
+    <div id="info-panel">
+      <h3 id="info-title">Alat Medis</h3>
+      <p id="info-desc">Arahkan kamera ke lantai dan ketuk untuk memunculkan alat.</p>
+    </div>
+
+    <div id="sidebar-menu">
+      <button id="btn-assets">✚</button> <button id="btn-info-toggle">ℹ️</button> <button id="btn-exit-ar">✕</button> </div>
+    
+    <div id="asset-list-container">
+      </div>
+
+  </div>
+
+  <script src="./alat-medis-data.js"></script>
+  <script type="module" src="./ar-app.js"></script>
+</body>
+</html>

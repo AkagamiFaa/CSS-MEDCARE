@@ -1,0 +1,301 @@
+/* Pengaturan dasar */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    /* Menggunakan 100svh (smallest view height) agar pas di HP */
+    height: 100svh; 
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: #111;
+    color: #eee;
+    overflow: hidden; 
+}
+
+/* ======================================== */
+/* === 1. STYLE MENU UTAMA (index.html) === */
+/* ======================================== */
+
+.parent {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* PERBAIKAN: Menggunakan 8 baris, bukan 10, agar pas di HP */
+    grid-template-rows: repeat(8, 1fr); 
+    gap: 10px;
+    padding: 10px;
+    height: 100%; /* Gunakan tinggi penuh dari body */
+    box-sizing: border-box; 
+}
+    
+.div1 {
+    grid-row: span 1 / span 1; /* Baris 1 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.div1 h1 {
+    font-size: 1.8em; 
+    color: #fff;
+    font-weight: 700;
+}
+
+.div2 {
+    grid-row: span 3 / span 3; /* Baris 2-4 */
+    grid-row-start: 2; 
+    border-radius: 12px;
+    overflow: hidden; 
+    background: #222; 
+    min-height: 150px;
+}
+#model-viewer { width: 100%; height: 100%; }
+#model-viewer canvas { width: 100% !important; height: 100% !important; }
+
+.div3 { grid-row-start: 5; } /* Baris 5 */
+.div4 { grid-row-start: 6; } /* Baris 6 */
+.div5 { grid-row-start: 7; } /* Baris 7 */
+.div6 { grid-row-start: 8; } /* Baris 8 */
+
+.div3, .div4, .div5, .div6 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-button button {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    font-size: 1.2em;
+    font-weight: 600;
+    color: #333;
+    background: #eee;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+.menu-button button:hover { background: #fff; }
+.menu-button button:active { transform: scale(0.98); }
+
+.div3 button { background: #0077ff; color: #fff; }
+.div3 button:hover { background: #0088ff; }
+
+
+/* ============================================= */
+/* === 2. STYLE HALAMAN STATIS (about, etc.) === */
+/* ============================================= */
+body.static-page {
+    overflow: auto; 
+    height: auto;
+}
+.static-container {
+    padding: 20px;
+    max-width: 800px;
+    margin: 20px auto;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+.static-container h1 {
+    border-bottom: 2px solid #0077ff;
+    padding-bottom: 10px;
+}
+.back-button {
+    padding: 12px 20px;
+    font-size: 1em;
+    font-weight: 600;
+    color: #fff;
+    background: #0077ff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+/* ======================================== */
+/* === 3. STYLE HALAMAN AR (ar-viewer.html) === */
+/* ======================================== */
+
+/* PERBAIKAN: Latar belakang fullscreen */
+body.ar-viewer-page {
+    background-color: #fff; /* <-- Menggunakan putih sebagai default */
+    background-image: none; /* Hapus gambar latar belakang */
+    /* background-image: url('./assets/bg.jpg'); <-- Komen ini atau hapus */
+    background-size: cover;
+    background-position: center;
+}
+body.ar-viewer-page canvas {
+    /* Paksa canvas Three.js jadi background */
+    position: fixed !important; 
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: -1; /* Kirim ke belakang */
+}
+
+/* PERBAIKAN: Posisi HUD dan tombol AR */
+body.ar-viewer-page #hud {
+    position: fixed; /* Penting agar bisa di tengah layar */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto; /* Agar pas dengan isi */
+    display: flex; /* Mengatur isi agar sejajar */
+    flex-direction: column; /* Menumpuk secara vertikal */
+    align-items: center; /* Pusatkan secara horizontal */
+    justify-content: center;
+    pointer-events: none; /* Biarkan klik tembus ke canvas, kecuali untuk tombol AR */
+}
+
+/* PERBAIKAN: Sembunyikan H1 "AR Alat Medis" di fallback */
+body.ar-viewer-page #hud h1 {
+    display: none; 
+    color: #333; /* Warna teks agar terlihat di latar putih */
+    margin-bottom: 15px; /* Sedikit spasi di bawah H1 */
+    pointer-events: auto; /* Aktifkan pointer events untuk H1 (jika ditampilkan) */
+}
+/* Tampilkan H1 saat AR aktif */
+.ar-active #hud h1 {
+    display: block; 
+}
+
+
+/* Styling untuk tombol AR */
+#ar-button-container {
+    /* Ini adalah div yang akan menampung tombol "Enter AR" */
+    pointer-events: auto; /* Aktifkan pointer events di sini agar tombol bisa diklik */
+    /* Tambahkan style jika Anda ingin container ini terlihat */
+    /* background: rgba(0, 0, 0, 0.3); */
+    /* padding: 10px; */
+    /* border-radius: 8px; */
+}
+
+/* PERBAIKAN: Sembunyikan tombol "Exit AR" merah bawaan */
+body.ar-viewer-page .xr-btn.exit {
+    display: none;
+}
+
+/* PERBAIKAN: Panel Info (sembunyi di fallback, tampil di AR) */
+#info-panel {
+    display: none; 
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    color: white;
+    border-radius: 12px;
+    padding: 16px;
+    pointer-events: auto;
+    box-sizing: border-box;
+    z-index: 5;
+}
+.ar-active #info-panel {
+    display: block; /* Tampilkan saat AR aktif */
+}
+#info-panel h3 { margin-top: 0; }
+
+/* CSS Untuk Sidebar AR */
+#sidebar-menu {
+    position: fixed;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(20, 20, 25, 0.8);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    display: none; /* Sembunyi by default */
+    flex-direction: column;
+    padding: 8px;
+    gap: 8px;
+    pointer-events: auto;
+    z-index: 10;
+}
+.ar-active #sidebar-menu {
+    display: flex;
+}
+#sidebar-menu button {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    font-size: 1.5em; 
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+#sidebar-menu button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* CSS Untuk Daftar Aset */
+#asset-list-container {
+    position: fixed;
+    left: 75px; 
+    top: 50%;
+    transform: translateY(-50%);
+    width: 240px;
+    height: 70vh;
+    max-height: 400px;
+    background: rgba(20, 20, 25, 0.8);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: none; /* Sembunyi by default */
+    pointer-events: auto;
+    overflow-y: auto;
+    z-index: 9;
+}
+#asset-list-container button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #0077ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+#asset-list-container button:hover { background: #0088ff; }
+#asset-list-container button:last-child { margin-bottom: 0; }
+/* ======================================== */
+/* === 4. STYLE UNTUK TOMBOL AR BAWAAN  === */
+/* ======================================== */
+
+/* Ini adalah style yang hilang untuk tombol "Enter AR" */
+.xr-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  background: #0077ff;
+  color: #fff;
+  pointer-events: auto; /* Pastikan bisa diklik */
+}
+
+.xr-btn.exit { 
+  background: #ff3333; 
+}
+
+.xr-btn:active { 
+  transform: translateY(1px); 
+}
+
+/* Ini adalah perbaikan untuk tombol "Kembali" Anda agar tidak tertutup */
+.ui-btn {
+  z-index: 10001; /* Pastikan di atas segalanya */
+}
